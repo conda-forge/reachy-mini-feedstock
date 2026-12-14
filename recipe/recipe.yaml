@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.14.0"
+  version: "1.16.0"
 
 package:
   name: reachy-mini
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/r/reachy-mini/reachy_mini-${{ version }}.tar.gz
-  sha256: f0afe6e378009113651b82b99ac9a54d3cdd20666bb00ce38641aac27e51c2fc
+  sha256: c1046b289ce00dc844a682ff927fae3eeebe999b65aabdd96a05541ebb60e3c9
 
 build:
   number: 0
