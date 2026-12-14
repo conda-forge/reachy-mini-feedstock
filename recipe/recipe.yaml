@@ -2,7 +2,6 @@ schema_version: 1
 
 context:
   version: "1.15.0"
-  python_min: "3.11"
 
 package:
   name: reachy-mini
@@ -44,56 +43,54 @@ requirements:
     # Core dependencies
     - python >=${{ python_min }}
     - numpy >=2.2.5
-    - scipy >=1.15.3,<2.0.0
-    - reachy-mini-motor-controller >=1.5.5
+    - reachy-mini-motor-controller >=1.6.0
+    # Driver of the NFC reader accessory
+    - winnie-nfc >=1.1.0
     - psutil
     - platformdirs
     - jinja2
     - uvicorn-standard
     - fastapi
     - pydantic >=2.12.5,<3.0.0
-    - python-multipart >=0.0.27
-    - starlette <1.0.0
+    - python-multipart >=0.0.31
+    - starlette >=1.3.1,<2.0.0
     - pyserial
     - huggingface_hub >=1.20.1,<2
     - reachy-mini-rust-kinematics >=1.0.3
-    - asgiref
-    - aiohttp >=3.14.0
-    - log-throttling ==0.0.3
+    - aiohttp >=3.14.4
     - pyusb >=1.2.1
     # Upstream pins >=1.0.26.3, but conda-forge ships 1.0.26.0 (the .x patch
     # releases are PyPI-only); relaxed like the other pins above.
     - libusb-package >=1.0.26
-    - pip >=26.1
+    # pip vendors its own CA bundle, so upstream pins both pip and certifi
+    # to the releases that distrust the compromised eMudhra intermediates.
+    - pip >=26.2.2
+    - certifi >=2026.10.19
     - rich
     - questionary
     - websockets >=12,<16
-    - toml
     - rustypot >=1.4.2
     - pyyaml >=6.0
     - requests >=2.33.0
-    # Upstream bumped the floor to >=0.149.7, but conda-forge's last <1 build
-    # is 0.147.3 (it jumps straight to 1.0.0); relaxed to the highest
-    # available series like the other pins above.
-    - zeroconf >=0.147,<1
+    - zeroconf >=0.149.7,<1
     # Extras (this package ships all optional features)
     # Upstream pins are exact (==); conda-forge lacks those exact builds, so relaxed to >=.
     - mujoco >=3.3.0
-    - onnxruntime >=1.26
+    - onnxruntime >=1.27
     - rerun-sdk >=0.29.0,<=0.31.3
-    - semver
+    - semver >=3,<4
     - cryptography >=42.0
     - pynput
     - pysoundfile
-    - opencv
-    - cv2-enumerate-cameras
+    - opencv <=5.0
+    - cv2-enumerate-cameras >=1.2.1
     - gradio-client
     - if: not win
       then:
         - placo >=0.9.14
         # Upstream moved tornado (a meshcat transitive dep) into the
         # placo_kinematics extra, scoped to non-Windows.
-        - tornado >=6.5.5
+        - tornado >=6.6
     - if: linux
       then:
         - __linux
@@ -115,7 +112,9 @@ requirements:
 
 tests:
   - python:
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
       imports:
         - reachy_mini
       # The wheel METADATA pins several deps with == while the conda
