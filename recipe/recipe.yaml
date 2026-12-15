@@ -43,7 +43,9 @@ requirements:
     # Core dependencies
     - python >=${{ python_min }}
     - numpy >=2.2.5
-    - reachy-mini-motor-controller >=1.5.5
+    - reachy-mini-motor-controller >=1.6.0
+    # Driver of the NFC reader accessory
+    - winnie-nfc >=1.1.0
     - psutil
     - platformdirs
     - jinja2
@@ -55,9 +57,7 @@ requirements:
     - pyserial
     - huggingface_hub >=1.20.1,<2
     - reachy-mini-rust-kinematics >=1.0.3
-    - asgiref
     - aiohttp >=3.14.4
-    - log-throttling ==0.0.3
     - pyusb >=1.2.1
     # Upstream pins >=1.0.26.3, but conda-forge ships 1.0.26.0 (the .x patch
     # releases are PyPI-only); relaxed like the other pins above.
@@ -69,7 +69,6 @@ requirements:
     - rich
     - questionary
     - websockets >=12,<16
-    - toml
     - rustypot >=1.4.2
     - pyyaml >=6.0
     - requests >=2.33.0
@@ -77,7 +76,7 @@ requirements:
     # Extras (this package ships all optional features)
     # Upstream pins are exact (==); conda-forge lacks those exact builds, so relaxed to >=.
     - mujoco >=3.3.0
-    - onnxruntime >=1.27
+    - onnxruntime >=1.27,<2
     - rerun-sdk >=0.29.0,<=0.31.3
     - semver >=3,<4
     - cryptography >=42.0
@@ -105,10 +104,10 @@ requirements:
         - pycaw >=20240210
     # PyPI ships a bundled gstreamer ("gstreamer-bundle") off-Linux; on conda-forge we use the
     # native gstreamer stack plus the GObject-introspection python bindings on all platforms.
-    - gstreamer >=1.28.3
-    - gst-plugins-base >=1.28.3
-    - gst-plugins-good >=1.28.3
-    - gst-python >=1.28.3
+    - gstreamer >=1.28.9
+    - gst-plugins-base >=1.28.9
+    - gst-plugins-good >=1.28.9
+    - gst-python >=1.28.9
     - pygobject >=3.42.2
 
 tests:
