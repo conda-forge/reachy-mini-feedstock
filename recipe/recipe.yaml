@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.14.0"
+  version: "1.15.0"
 
 package:
   name: reachy-mini
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/r/reachy-mini/reachy_mini-${{ version }}.tar.gz
-  sha256: f0afe6e378009113651b82b99ac9a54d3cdd20666bb00ce38641aac27e51c2fc
+  sha256: e882857e1f4047a25ab8fe2ea8019675ff6d460160a5b318218b802513995f83
 
 build:
   number: 0
@@ -43,7 +43,9 @@ requirements:
     # Core dependencies
     - python >=${{ python_min }}
     - numpy >=2.2.5
-    - reachy-mini-motor-controller >=1.5.5
+    - reachy-mini-motor-controller >=1.6.0
+    # Driver of the NFC reader accessory
+    - winnie-nfc >=1.1.0
     - psutil
     - platformdirs
     - jinja2
@@ -55,9 +57,7 @@ requirements:
     - pyserial
     - huggingface_hub >=1.20.1,<2
     - reachy-mini-rust-kinematics >=1.0.3
-    - asgiref
     - aiohttp >=3.14.4
-    - log-throttling ==0.0.3
     - pyusb >=1.2.1
     # Upstream pins >=1.0.26.3, but conda-forge ships 1.0.26.0 (the .x patch
     # releases are PyPI-only); relaxed like the other pins above.
@@ -69,7 +69,6 @@ requirements:
     - rich
     - questionary
     - websockets >=12,<16
-    - toml
     - rustypot >=1.4.2
     - pyyaml >=6.0
     - requests >=2.33.0
