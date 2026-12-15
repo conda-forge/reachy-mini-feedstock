@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.15.1"
+  version: "1.16.0"
 
 package:
   name: reachy-mini
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/r/reachy-mini/reachy_mini-${{ version }}.tar.gz
-  sha256: af740be61daf2d7e2b8d7f2e2878255c4127c5361f254742184bb535a066bb63
+  sha256: c1046b289ce00dc844a682ff927fae3eeebe999b65aabdd96a05541ebb60e3c9
 
 build:
   number: 0
@@ -76,7 +76,7 @@ requirements:
     # Extras (this package ships all optional features)
     # Upstream pins are exact (==); conda-forge lacks those exact builds, so relaxed to >=.
     - mujoco >=3.3.0
-    - onnxruntime >=1.27
+    - onnxruntime >=1.27,<2
     - rerun-sdk >=0.29.0,<=0.31.3
     - semver >=3,<4
     - cryptography >=42.0
@@ -104,10 +104,10 @@ requirements:
         - pycaw >=20240210
     # PyPI ships a bundled gstreamer ("gstreamer-bundle") off-Linux; on conda-forge we use the
     # native gstreamer stack plus the GObject-introspection python bindings on all platforms.
-    - gstreamer >=1.28.3
-    - gst-plugins-base >=1.28.3
-    - gst-plugins-good >=1.28.3
-    - gst-python >=1.28.3
+    - gstreamer >=1.28.9
+    - gst-plugins-base >=1.28.9
+    - gst-plugins-good >=1.28.9
+    - gst-python >=1.28.9
     - pygobject >=3.42.2
 
 tests:
